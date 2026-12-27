@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Hospitality — Hotels, Resorts &amp; Fine Dining</title>
+    <meta
+      name="description"
+      content="Luxury multi-property hotel, resort, and fine-dining website preview."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lhp-gold: #C5A46D;
+        --lhp-gold-muted: #A88A56;
+        --lhp-ivory: #F7F4EE;
+        --lhp-ivory-deep: #EFEAE0;
+        --lhp-charcoal: #20201E;
+        --lhp-muted: #5C5852;
+        --lhp-forest: #243B32;
+        --lhp-forest-deep: #1A2B24;
+        --lhp-beige: #E8DFD1;
+        --lhp-white: #FFFFFF;
+        --lhp-hairline: rgba(32, 32, 30, 0.12);
+        --lhp-hairline-gold: rgba(197, 164, 109, 0.38);
+        --lhp-hairline-dark: rgba(247, 244, 238, 0.16);
+        --lhp-font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --lhp-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --lhp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --lhp-container: 1320px;
+        --lhp-gutter: clamp(1.25rem, 4vw, 3rem);
+        --lhp-section-pad: clamp(4.5rem, 8.5vw, 8rem);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html {
+        scroll-behavior: smooth;
+        background: var(--lhp-ivory);
+        color: var(--lhp-charcoal);
+        font-family: var(--lhp-font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      body { margin: 0; font-size: 0.95rem; line-height: 1.7; overflow-x: hidden; background: var(--lhp-ivory); }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font-family: inherit; color: inherit; }
+      button { cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--lhp-gold); outline-offset: 3px; }
+      .hidden { display: none !important; }
+
+      .lhp-container { width: 100%; max-width: var(--lhp-container); margin: 0 auto; padding-inline: var(--lhp-gutter); }
+      .lhp-section { padding-block: var(--lhp-section-pad); }
+      .lhp-section-ivory { background: var(--lhp-ivory); }
+      .lhp-section-white { background: var(--lhp-white); }
+      .lhp-section-beige { background: var(--lhp-beige); }
+      .lhp-section-forest { background: var(--lhp-forest); color: var(--lhp-ivory); }
+
+      .lhp-eyebrow {
+        display: inline-flex; align-items: center; gap: 0.75rem;
+        font-size: 0.6875rem; font-weight: 500; text-transform: uppercase;
+        letter-spacing: 0.24em; color: var(--lhp-gold-muted); margin: 0 0 1rem;
+      }
+      .lhp-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--lhp-gold); }
+      .lhp-eyebrow-light { color: var(--lhp-gold); }
+      .lhp-h1 { font-family: var(--lhp-font-display); font-weight: 400; font-size: clamp(2.65rem, 6vw, 5.15rem); line-height: 1.04; letter-spacing: -0.02em; margin: 0; }
+      .lhp-h2 { font-family: var(--lhp-font-display); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0; }
+      .lhp-h3 { font-family: var(--lhp-font-display); font-weight: 400; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.22; margin: 0; }
+      .lhp-lead { font-size: 1.02rem; line-height: 1.75; color: var(--lhp-muted); max-width: 56ch; margin: 0; }
+      .lhp-lead-light { color: rgba(247, 244, 238, 0.78); }
+      .lhp-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem 2.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+      .lhp-demo-chip {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.25rem 0.65rem; border: 1px solid var(--lhp-hairline-gold);
+        background: rgba(197, 164, 109, 0.08); font-size: 0.68rem;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--lhp-gold-muted); border-radius: 2px;
+      }
+      .lhp-demo-chip-dark { color: var(--lhp-gold); border-color: rgba(197, 164, 109, 0.45); background: rgba(197, 164, 109, 0.12); }
+
+      .lhp-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+        padding: 0.88rem 1.75rem; font-size: 0.72rem; font-weight: 500; text-transform: uppercase;
+        letter-spacing: 0.18em; border-radius: 2px; border: 1px solid transparent;
+        transition: background-color 280ms var(--lhp-ease), color 280ms var(--lhp-ease), border-color 280ms var(--lhp-ease);
+        white-space: nowrap;
+      }
+      .lhp-btn-primary { background: var(--lhp-forest); color: var(--lhp-ivory); border-color: var(--lhp-forest); }
+      .lhp-btn-primary:hover { background: var(--lhp-forest-deep); border-color: var(--lhp-forest-deep); }
+      .lhp-btn-gold { background: var(--lhp-gold); color: var(--lhp-charcoal); border-color: var(--lhp-gold); }
+      .lhp-btn-gold:hover { background: #d0b27f; border-color: #d0b27f; }
+      .lhp-btn-outline { background: transparent; color: var(--lhp-charcoal); border-color: var(--lhp-charcoal); }
+      .lhp-btn-outline:hover { background: var(--lhp-charcoal); color: var(--lhp-ivory); }
+      .lhp-btn-outline-light { background: transparent; color: var(--lhp-ivory); border-color: rgba(247, 244, 238, 0.55); }
+      .lhp-btn-outline-light:hover { background: var(--lhp-ivory); color: var(--lhp-charcoal); border-color: var(--lhp-ivory); }
+      .lhp-link-underline {
+        display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 500;
+        text-transform: uppercase; letter-spacing: 0.18em; padding: 0 0 0.35rem;
+        border: 0; border-bottom: 1px solid var(--lhp-gold); background: transparent;
+      }
+      .lhp-link-underline:hover { color: var(--lhp-gold-muted); }
+
+      /* Header */
+      .lhp-header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+        transition: all 360ms var(--lhp-ease); color: var(--lhp-ivory);
+        border-bottom: 1px solid transparent; padding-block: 1.15rem;
+      }
+      .lhp-header.is-scrolled {
+        background: rgba(247, 244, 238, 0.96); color: var(--lhp-charcoal);
+        border-bottom-color: var(--lhp-hairline); padding-block: 0.82rem;
+      }
+      .lhp-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+      .lhp-brand { display: inline-flex; flex-direction: column; line-height: 1; }
+      .lhp-brand-name { font-family: var(--lhp-font-display); font-size: 1.45rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+      .lhp-brand-sub { font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 0.28rem; opacity: 0.78; }
+      .lhp-nav { display: flex; align-items: center; gap: 2rem; }
+      .lhp-nav a { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.88; }
+      .lhp-nav a:hover { opacity: 1; color: var(--lhp-gold); }
+      .lhp-header-actions { display: flex; align-items: center; gap: 0.85rem; }
+      .lhp-mobile-toggle { display: none; background: transparent; border: 1px solid currentColor; padding: 0.45rem 0.75rem; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 2px; }
+
+      /* Hero */
+      .lhp-hero {
+        position: relative; min-height: 92vh; display: flex; flex-direction: column; justify-content: flex-end;
+        color: var(--lhp-ivory); background: linear-gradient(145deg, #243B32 0%, #20201E 62%, #3a3126 100%);
+        overflow: hidden; padding-top: 6rem;
+      }
+      .lhp-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: settle 14s var(--lhp-ease) forwards; }
+      @keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+      .lhp-hero-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(24,24,22,0.56) 0%, rgba(24,24,22,0.18) 38%, rgba(24,24,22,0.62) 76%, rgba(24,24,22,0.86) 100%);
+      }
+      .lhp-hero-content { position: relative; z-index: 2; padding-bottom: clamp(2.5rem, 6vw, 4.5rem); max-width: 780px; }
+      .lhp-hero-subtitle { margin-top: 1.4rem; font-size: clamp(0.96rem, 1.35vw, 1.12rem); line-height: 1.7; color: rgba(247,244,238,0.86); max-width: 54ch; }
+      .lhp-hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+
+      /* Booking bar */
+      .lhp-booking-bar-wrap { position: relative; z-index: 5; margin-top: -2.2rem; }
+      .lhp-booking-bar { background: var(--lhp-white); border: 1px solid var(--lhp-hairline); box-shadow: 0 22px 50px -28px rgba(32,32,30,0.28); padding: 1.25rem; }
+      .lhp-booking-tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--lhp-hairline); padding-bottom: 0.75rem; margin-bottom: 1.1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+      .lhp-tab-group { display: flex; gap: 1.5rem; }
+      .lhp-tab { background: transparent; border: 0; padding: 0 0 0.35rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lhp-muted); border-bottom: 2px solid transparent; }
+      .lhp-tab.is-active { color: var(--lhp-forest); border-bottom-color: var(--lhp-gold); }
+      .lhp-booking-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 0.9fr auto; gap: 0.95rem; align-items: end; }
+      .lhp-field { display: flex; flex-direction: column; gap: 0.35rem; }
+      .lhp-field label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--lhp-muted); }
+      .lhp-input, .lhp-select, .lhp-textarea { width: 100%; padding: 0.72rem 0.85rem; background: var(--lhp-ivory); border: 1px solid var(--lhp-hairline); border-radius: 2px; font-size: 0.9rem; }
+      .lhp-input:focus, .lhp-select:focus, .lhp-textarea:focus { outline: none; border-color: var(--lhp-gold); background: var(--lhp-white); }
+
+      /* Grids & Cards */
+      .lhp-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 2.6vw, 2.25rem); }
+      .lhp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+      .lhp-card { display: flex; flex-direction: column; background: var(--lhp-white); border: 1px solid var(--lhp-hairline); transition: box-shadow 360ms var(--lhp-ease), transform 360ms var(--lhp-ease); }
+      .lhp-card:hover { box-shadow: 0 20px 44px -26px rgba(32,32,30,0.28); transform: translateY(-2px); }
+      .lhp-card-media { position: relative; aspect-ratio: 4/3; overflow: hidden; background: linear-gradient(135deg, #243B32 0%, #4b4338 55%, #C5A46D 130%); }
+      .lhp-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 720ms var(--lhp-ease); }
+      .lhp-card:hover .lhp-card-media img { transform: scale(1.045); }
+      .lhp-card-tag { position: absolute; top: 1rem; left: 1rem; padding: 0.3rem 0.65rem; background: rgba(32,32,30,0.82); color: var(--lhp-ivory); font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 2px; }
+      .lhp-card-body { padding: 1.6rem 1.6rem 1.8rem; display: flex; flex-direction: column; flex: 1; }
+      .lhp-card-meta { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lhp-gold-muted); margin: 0 0 0.5rem; }
+      .lhp-card-desc { color: var(--lhp-muted); font-size: 0.92rem; line-height: 1.65; margin: 0.75rem 0 1.4rem; flex: 1; }
+      .lhp-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--lhp-hairline); }
+      .lhp-price { font-family: var(--lhp-font-display); font-size: 1.35rem; }
+      .lhp-price small { font-family: var(--lhp-font-sans); font-size: 0.72rem; color: var(--lhp-muted); }
+
+      .lhp-filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .lhp-pill { background: transparent; border: 1px solid var(--lhp-hairline); padding: 0.48rem 1rem; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 2px; color: var(--lhp-muted); }
+      .lhp-pill:hover, .lhp-pill.is-active { background: var(--lhp-forest); border-color: var(--lhp-forest); color: var(--lhp-ivory); }
+      .lhp-pill-dark { border-color: var(--lhp-hairline-dark); color: rgba(247,244,238,0.76); }
+      .lhp-pill-dark:hover, .lhp-pill-dark.is-active { background: var(--lhp-gold); border-color: var(--lhp-gold); color: var(--lhp-charcoal); }
+
+      .lhp-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding-top: 2.5rem; margin-top: 2.5rem; border-top: 1px solid var(--lhp-hairline); }
+      .lhp-pillar-num { font-family: var(--lhp-font-display); font-size: 2.35rem; line-height: 1; color: var(--lhp-forest); margin: 0 0 0.4rem; }
+      .lhp-pillar-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lhp-muted); margin: 0; }
+
+      .lhp-feature-frame { position: relative; aspect-ratio: 4/3; overflow: hidden; background: linear-gradient(135deg, #1A2B24, #3d342a); }
+      .lhp-feature-frame img { width: 100%; height: 100%; object-fit: cover; }
+      .lhp-menu-item { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; padding: 1.05rem 0; border-bottom: 1px solid var(--lhp-hairline-dark); }
+      .lhp-menu-title { font-family: var(--lhp-font-display); font-size: 1.28rem; margin: 0; }
+      .lhp-menu-note { font-size: 0.84rem; opacity: 0.74; margin: 0.2rem 0 0; }
+      .lhp-menu-price { font-family: var(--lhp-font-display); font-size: 1.18rem; color: var(--lhp-gold); white-space: nowrap; }
+
+      .lhp-offer-card { background: var(--lhp-ivory); border: 1px solid var(--lhp-hairline); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+      .lhp-offer-code { padding: 0.28rem 0.65rem; border: 1px dashed var(--lhp-gold-muted); font-size: 0.72rem; letter-spacing: 0.18em; color: var(--lhp-forest); font-weight: 500; background: transparent; }
+      .lhp-review { background: var(--lhp-white); border: 1px solid var(--lhp-hairline); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; margin: 0; }
+      .lhp-review-quote { font-family: var(--lhp-font-display); font-size: 1.32rem; line-height: 1.5; margin: 0.75rem 0 0; }
+      .lhp-stars { color: var(--lhp-gold); letter-spacing: 0.2em; font-size: 0.78rem; margin: 0; }
+
+      .lhp-footer { background: var(--lhp-charcoal); color: rgba(247,244,238,0.8); padding-block: 4.5rem 2.25rem; }
+      .lhp-footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 3rem; border-bottom: 1px solid var(--lhp-hairline-dark); }
+      .lhp-footer h4 { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lhp-gold); margin: 0 0 1.1rem; font-weight: 500; }
+      .lhp-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; }
+      .lhp-footer a:hover { color: var(--lhp-gold); }
+      .lhp-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.75rem; font-size: 0.78rem; color: rgba(247,244,238,0.56); }
+
+      /* Modals & Drawers */
+      .lhp-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(24,24,22,0.62); display: flex; align-items: center; justify-content: center; padding: 1.25rem; }
+      .lhp-modal { width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; background: var(--lhp-ivory); color: var(--lhp-charcoal); border: 1px solid var(--lhp-hairline); box-shadow: 0 32px 80px -20px rgba(0,0,0,0.45); }
+      .lhp-modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.6rem 1.8rem 1.2rem; border-bottom: 1px solid var(--lhp-hairline); }
+      .lhp-modal-body { padding: 1.6rem 1.8rem 1.8rem; }
+      .lhp-icon-close { background: transparent; border: 1px solid var(--lhp-hairline); width: 34px; height: 34px; font-size: 1.15rem; line-height: 1; border-radius: 2px; }
+
+      .lhp-concierge-fab {
+        position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 45; display: inline-flex; align-items: center; gap: 0.6rem;
+        background: var(--lhp-forest); color: var(--lhp-ivory); border: 1px solid rgba(197,164,109,0.45);
+        padding: 0.85rem 1.25rem; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+        box-shadow: 0 18px 40px -16px rgba(26,43,36,0.55);
+      }
+      .lhp-drawer-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(24,24,22,0.45); display: flex; justify-content: flex-end; }
+      .lhp-drawer { width: min(420px, 100%); height: 100%; background: var(--lhp-ivory); display: flex; flex-direction: column; border-left: 1px solid var(--lhp-hairline); }
+      .lhp-chat-messages { flex: 1; overflow-y: auto; padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.9rem; }
+      .lhp-msg { max-width: 86%; padding: 0.85rem 1rem; font-size: 0.88rem; line-height: 1.55; border-radius: 2px; }
+      .lhp-msg-bot { align-self: flex-start; background: var(--lhp-white); border: 1px solid var(--lhp-hairline); }
+      .lhp-msg-user { align-self: flex-end; background: var(--lhp-forest); color: var(--lhp-ivory); }
+      .lhp-mobile-nav { position: fixed; inset: 0; z-index: 55; background: var(--lhp-charcoal); color: var(--lhp-ivory); padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+      .lhp-mobile-nav-links { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
+      .lhp-mobile-nav-links a { font-family: var(--lhp-font-display); font-size: 2rem; border-bottom: 1px solid var(--lhp-hairline-dark); padding-bottom: 0.65rem; }
+
+      @media (max-width: 1080px) {
+        .lhp-booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .lhp-grid-3, .lhp-footer-grid, .lhp-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 860px) {
+        .lhp-nav, .lhp-header-actions .lhp-desktop-only { display: none; }
+        .lhp-mobile-toggle { display: inline-flex; }
+        .lhp-grid-2, .lhp-grid-3 { grid-template-columns: 1fr; }
+        .lhp-booking-bar-wrap { margin-top: 0; }
+      }
+      @media (max-width: 560px) {
+        .lhp-booking-grid, .lhp-footer-grid, .lhp-pillars { grid-template-columns: 1fr; }
+        .lhp-concierge-fab .lhp-fab-label { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .lhp-hero-media, .lhp-card, .lhp-card-media img { animation: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header" class="lhp-header">
+      <div class="lhp-container lhp-header-inner">
+        <a href="#top" class="lhp-brand">
+          <span class="lhp-brand-name">Demo Hospitality</span>
+          <span class="lhp-brand-sub">Hotels · Resorts · Fine Dining</span>
+        </a>
+        <nav class="lhp-nav" aria-label="Primary">
+          <a href="#properties">Properties</a>
+          <a href="#suites">Suites</a>
+          <a href="#dining">Dining</a>
+          <a href="#experiences">Experiences</a>
+          <a href="#offers">Offers</a>
+        </nav>
+        <div class="lhp-header-actions">
+          <button id="header-reserve-btn" class="lhp-btn lhp-btn-outline-light lhp-desktop-only" type="button">Reserve Stay</button>
+          <button id="mobile-open-btn" class="lhp-mobile-toggle" type="button">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mobile-nav" class="lhp-mobile-nav hidden" role="dialog" aria-modal="true">
+      <div>
+        <div class="lhp-header-inner">
+          <div class="lhp-brand">
+            <span class="lhp-brand-name">Demo Hospitality</span>
+            <span class="lhp-brand-sub">Hotels · Resorts · Fine Dining</span>
+          </div>
+          <button id="mobile-close-btn" class="lhp-mobile-toggle" style="display:inline-flex" type="button">Close</button>
+        </div>
+        <div class="lhp-mobile-nav-links">
+          <a href="#properties" class="mobile-link">Properties</a>
+          <a href="#suites" class="mobile-link">Suites</a>
+          <a href="#dining" class="mobile-link">Dining</a>
+          <a href="#experiences" class="mobile-link">Experiences</a>
+          <a href="#offers" class="mobile-link">Offers</a>
+        </div>
+      </div>
+      <div style="display:grid;gap:0.75rem">
+        <button id="mobile-stay-btn" class="lhp-btn lhp-btn-gold" type="button">Reserve a Stay</button>
+        <button id="mobile-table-btn" class="lhp-btn lhp-btn-outline-light" type="button">Reserve a Table</button>
+      </div>
+    </div>
+
+    <main>
+      <section id="top" class="lhp-hero">
+        <img
+          src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=1800&q=85"
+          alt="Illuminated luxury resort courtyard pool at twilight"
+          class="lhp-hero-media"
+        />
+        <div class="lhp-hero-scrim"></div>
+        <div class="lhp-container lhp-hero-content">
+          <p class="lhp-eyebrow lhp-eyebrow-light">Multi-Property Luxury Collection · Demo Preview</p>
+          <h1 class="lhp-h1">Quiet sanctuaries crafted for unhurried stays &amp; dining.</h1>
+          <p class="lhp-hero-subtitle">
+            Discover Demo Hospitality — intimate heritage hotels, lakeside horizon villas, and
+            candlelit regional dining united by timeless hospitality.
+          </p>
+          <div class="lhp-hero-actions">
+            <button id="hero-reserve-btn" class="lhp-btn lhp-btn-gold" type="button">Reserve Your Stay</button>
+            <a href="#properties" class="lhp-btn lhp-btn-outline-light">Explore Properties</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="lhp-booking-bar-wrap" aria-label="Quick reservation search">
+        <div class="lhp-container">
+          <form id="booking-bar-form" class="lhp-booking-bar">
+            <div class="lhp-booking-tabs">
+              <div class="lhp-tab-group">
+                <button type="button" class="lhp-tab is-active" data-bar-mode="STAY">Hotel &amp; Resort Stay</button>
+                <button type="button" class="lhp-tab" data-bar-mode="TABLE">Restaurant Table</button>
+              </div>
+              <span class="lhp-demo-chip">Demo preview — sample properties &amp; indicative rates</span>
+            </div>
+            <div class="lhp-booking-grid">
+              <div class="lhp-field">
+                <label for="bar-property">Property</label>
+                <select id="bar-property" class="lhp-select">
+                  <option value="demo-grand-hotel">Demo Grand Hotel — Demo City A</option>
+                  <option value="demo-lakeside-resort">Demo Lakeside Resort — Demo City B</option>
+                </select>
+              </div>
+              <div class="lhp-field">
+                <label id="bar-in-label" for="bar-checkin">Check-in</label>
+                <input id="bar-checkin" type="date" class="lhp-input" value="2026-12-24" required />
+              </div>
+              <div class="lhp-field">
+                <label id="bar-out-label" for="bar-checkout">Check-out</label>
+                <input id="bar-checkout" type="date" class="lhp-input" value="2026-12-27" required />
+                <select id="bar-time" class="lhp-select hidden">
+                  <option value="19:00">7:00 PM</option>
+                  <option value="20:00" selected>8:00 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                </select>
+              </div>
+              <div class="lhp-field">
+                <label for="bar-guests">Guests</label>
+                <select id="bar-guests" class="lhp-select">
+                  <option>1 Guest</option>
+                  <option selected>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                  <option>6 Guests</option>
+                </select>
+              </div>
+              <button type="submit" class="lhp-btn lhp-btn-primary" style="height:44px">Check Availability</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="properties" class="lhp-section lhp-section-ivory">
+        <div class="lhp-container">
+          <div class="lhp-section-head">
+            <div>
+              <p class="lhp-eyebrow">The Collection</p>
+              <h2 class="lhp-h2">Three destinations, one serene standard</h2>
+            </div>
+            <div class="lhp-filter-row" id="property-filters">
+              <button type="button" class="lhp-pill is-active" data-prop-filter="ALL">All Branches</button>
+              <button type="button" class="lhp-pill" data-prop-filter="HOTEL">Hotel</button>
+              <button type="button" class="lhp-pill" data-prop-filter="RESORT">Resort</button>
+              <button type="button" class="lhp-pill" data-prop-filter="RESTAURANT">Restaurant</button>
+            </div>
+          </div>
+          <div class="lhp-grid-3" id="property-grid"></div>
+          <div class="lhp-pillars">
+            <div><p class="lhp-pillar-num">03</p><p class="lhp-pillar-label">Seeded Demo Properties</p></div>
+            <div><p class="lhp-pillar-num">70+</p><p class="lhp-pillar-label">Suites &amp; Private Villas</p></div>
+            <div><p class="lhp-pillar-num">24h</p><p class="lhp-pillar-label">Dedicated Butler &amp; Concierge</p></div>
+            <div><p class="lhp-pillar-num">100%</p><p class="lhp-pillar-label">Seasonal Regional Sourcing</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="suites" class="lhp-section lhp-section-white">
+        <div class="lhp-container">
+          <div class="lhp-section-head">
+            <div>
+              <p class="lhp-eyebrow">Accommodations</p>
+              <h2 class="lhp-h2">Rooms, suites &amp; private villas</h2>
+            </div>
+            <p class="lhp-lead">
+              Dressed in natural stone, lime plaster, and crisp unbleached linen. Indicative nightly
+              rates below are demo figures until live inventory connects via the API.
+            </p>
+          </div>
+          <div class="lhp-grid-3" id="suite-grid"></div>
+        </div>
+      </section>
+
+      <section id="dining" class="lhp-section lhp-section-forest">
+        <div class="lhp-container">
+          <div class="lhp-grid-2">
+            <div>
+              <p class="lhp-eyebrow lhp-eyebrow-light">Gastronomy</p>
+              <h2 class="lhp-h2" style="margin-bottom:1rem">Demo Signature Restaurant</h2>
+              <p class="lhp-lead lhp-lead-light" style="margin-bottom:1.75rem">
+                Wood-fired coastal spices, heirloom produce harvested at dawn, and an intimate
+                candlelit room designed for unhurried conversation.
+              </p>
+              <div class="lhp-filter-row" id="menu-filters" style="margin-bottom:1.25rem">
+                <button type="button" class="lhp-pill lhp-pill-dark is-active" data-course="ALL">Full Preview</button>
+                <button type="button" class="lhp-pill lhp-pill-dark" data-course="SMALL PLATES">Small Plates</button>
+                <button type="button" class="lhp-pill lhp-pill-dark" data-course="MAINS">Mains</button>
+                <button type="button" class="lhp-pill lhp-pill-dark" data-course="TANDOOR">Tandoor</button>
+                <button type="button" class="lhp-pill lhp-pill-dark" data-course="DESSERTS">Desserts</button>
+              </div>
+              <div id="menu-list"></div>
+              <div style="margin-top:2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+                <button id="dining-book-btn" class="lhp-btn lhp-btn-gold" type="button">Book a Table</button>
+                <span class="lhp-demo-chip lhp-demo-chip-dark">Sample Menu · Prices INR</span>
+              </div>
+            </div>
+            <div style="display:grid;gap:1.25rem">
+              <div class="lhp-feature-frame">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=82" alt="Candlelit fine dining room" loading="lazy" />
+              </div>
+              <div class="lhp-feature-frame" style="aspect-ratio:16/9">
+                <img src="https://images.unsplash.com/photo-1616669944447-d65d41a222bd?auto=format&fit=crop&w=1200&q=82" alt="Plated fine dining tasting course" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiences" class="lhp-section lhp-section-ivory">
+        <div class="lhp-container">
+          <div class="lhp-section-head">
+            <div>
+              <p class="lhp-eyebrow">Curated Experiences</p>
+              <h2 class="lhp-h2">Wellness, craft &amp; quiet rituals</h2>
+            </div>
+            <p class="lhp-lead">Beyond your suite, every stay is shaped around stillness, local craft, and restorative time by the water.</p>
+          </div>
+          <div class="lhp-grid-3" id="experience-grid"></div>
+        </div>
+      </section>
+
+      <section id="offers" class="lhp-section lhp-section-beige">
+        <div class="lhp-container">
+          <div class="lhp-section-head">
+            <div>
+              <p class="lhp-eyebrow">Seasonal Privileges</p>
+              <h2 class="lhp-h2">Thoughtful invitations for longer stays</h2>
+            </div>
+            <span class="lhp-demo-chip">Sample Offers · Not Live Pricing</span>
+          </div>
+          <div class="lhp-grid-2" style="align-items:stretch" id="offer-grid"></div>
+        </div>
+      </section>
+
+      <section class="lhp-section lhp-section-ivory">
+        <div class="lhp-container">
+          <div class="lhp-section-head">
+            <div>
+              <p class="lhp-eyebrow">Guest Journal</p>
+              <h2 class="lhp-h2">Quiet impressions</h2>
+            </div>
+            <span class="lhp-demo-chip">Demo Testimonials</span>
+          </div>
+          <div class="lhp-grid-3" id="review-grid"></div>
+        </div>
+      </section>
+
+      <section class="lhp-section lhp-section-white" style="border-top:1px solid var(--lhp-hairline)">
+        <div class="lhp-container" style="max-width:740px;text-align:center">
+          <p class="lhp-eyebrow" style="justify-content:center">Private Dispatches</p>
+          <h2 class="lhp-h2" style="margin-bottom:0.9rem">Seasonal notes from Demo Hospitality</h2>
+          <p class="lhp-lead" style="margin:0 auto 2rem">Occasional invitations for new menus, courtyard concerts, and quiet seasonal retreats.</p>
+          <form id="newsletter-form" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center">
+            <input id="newsletter-email" type="email" class="lhp-input" placeholder="you@example.com" style="max-width:360px;flex:1 1 240px" />
+            <button type="submit" class="lhp-btn lhp-btn-primary">Join List</button>
+          </form>
+          <p id="newsletter-msg" style="margin-top:0.85rem;font-size:0.84rem"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lhp-footer">
+      <div class="lhp-container">
+        <div class="lhp-footer-grid">
+          <div>
+            <p class="lhp-brand-name" style="color:#F7F4EE;margin:0 0 0.5rem">Demo Hospitality</p>
+            <p style="font-size:0.88rem;line-height:1.7;max-width:34ch;margin:0 0 1.25rem">
+              Stillness, heritage architecture, and unhurried seasonal hospitality.
+            </p>
+            <span class="lhp-demo-chip lhp-demo-chip-dark">Configurable Brand · Demo Mode</span>
+          </div>
+          <div>
+            <h4>Properties</h4>
+            <ul>
+              <li><a href="#properties">Demo Grand Hotel</a></li>
+              <li><a href="#properties">Demo Lakeside Resort</a></li>
+              <li><a href="#properties">Demo Signature Restaurant</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#suites">Rooms &amp; Suites</a></li>
+              <li><a href="#dining">Fine Dining</a></li>
+              <li><a href="#experiences">Spa &amp; Experiences</a></li>
+              <li><a href="#offers">Seasonal Offers</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Reservations</h4>
+            <ul>
+              <li>+91 00 0000 0000</li>
+              <li>concierge@demo-hospitality.example</li>
+              <li>Check-in 3:00 PM · Check-out 12:00 PM</li>
+              <li>Demo City A &amp; Demo City B, India</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lhp-footer-bottom">
+          <span>© 2026 Demo Hospitality. All rights reserved.</span>
+          <span>Standalone preview mirroring apps/web (Next.js 15 Prompts 2 &amp; 3).</span>
+        </div>
+      </div>
+    </footer>
+
+    <button id="concierge-open-btn" class="lhp-concierge-fab" type="button">
+      <span>✦</span><span class="lhp-fab-label">Concierge</span>
+    </button>
+
+    <!-- Suite Details Modal -->
+    <div id="suite-modal" class="lhp-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="lhp-modal" id="suite-modal-box"></div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="res-modal" class="lhp-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="lhp-modal" id="res-modal-box"></div>
+    </div>
+
+    <!-- Concierge Drawer -->
+    <div id="concierge-drawer" class="lhp-drawer-backdrop hidden" role="dialog" aria-modal="true">
+      <aside class="lhp-drawer">
+        <div class="lhp-modal-header">
+          <div>
+            <p class="lhp-card-meta" style="margin-bottom:0.25rem">AI Assistant · UI Preview</p>
+            <h3 class="lhp-h3">Hospitality Concierge</h3>
+          </div>
+          <button id="concierge-close-btn" class="lhp-icon-close" type="button">×</button>
+        </div>
+        <div id="chat-messages" class="lhp-chat-messages">
+          <div class="lhp-msg lhp-msg-bot">
+            Welcome to Demo Hospitality. I am the AI Concierge preview (the live FastAPI assistant connects in Prompt 9). I never invent live prices or confirm bookings — ask about our demo properties, suites, dining, or seasonal offers.
+          </div>
+        </div>
+        <form id="chat-form" style="padding:1rem 1.2rem;border-top:1px solid var(--lhp-hairline);display:flex;gap:0.6rem;background:#fff">
+          <input id="chat-input" class="lhp-input" placeholder="Ask about suites, dining, spa..." />
+          <button type="submit" class="lhp-btn lhp-btn-primary" style="padding:0.7rem 1.1rem">Send</button>
+        </form>
+      </aside>
+    </div>
+
+    <script>
+      const PROPERTIES = [
+        { slug: "demo-grand-hotel", name: "Demo Grand Hotel", type: "HOTEL", city: "Demo City A", country: "India", description: "An intimate city sanctuary built around quiet reflecting pools, sunlit verandas, and round-the-clock butler service.", image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=82", startingLabel: "From ₹18,500 / night" },
+        { slug: "demo-lakeside-resort", name: "Demo Lakeside Resort", type: "RESORT", city: "Demo City B", country: "India", description: "Low-slung stone villas set along calm water gardens with an infinity pool, private jetties, and holistic wellness pavilions.", image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=82", startingLabel: "From ₹26,000 / night" },
+        { slug: "demo-signature-restaurant", name: "Demo Signature Restaurant", type: "RESTAURANT", city: "Demo City A", country: "India", description: "Our flagship dining room pairs wood-fired regional Indian cooking with cellar pairings, intimate booths, and private chef tables.", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=82", startingLabel: "Tasting from ₹4,200 / guest" }
+      ];
+
+      const SUITES = [
+        { id: "heritage-king", propertySlug: "demo-grand-hotel", propertyName: "Demo Grand Hotel", name: "Heritage Courtyard Suite", category: "Signature Suite", areaSqm: 78, bedConfig: "1 King Bed", nightlyInr: 18500, image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=82", description: "High lime-plastered ceilings, tall linen drapery, a deep terrazzo soaking tub, and shaded veranda views overlooking the inner water garden.", amenities: ["Private balcony", "Butler service", "Deep soaking tub", "Complimentary breakfast"] },
+        { id: "garden-veranda", propertySlug: "demo-grand-hotel", propertyName: "Demo Grand Hotel", name: "Garden Veranda Room", category: "Deluxe Sanctuary", areaSqm: 54, bedConfig: "1 King or Twin", nightlyInr: 14200, image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=82", description: "Thoughtfully proportioned interiors with warm timber millwork, handcrafted brass lighting, and effortless access to the botanical lawns.", amenities: ["Garden access", "Artisanal tea bar", "Rain shower", "Evening turndown"] },
+        { id: "lakeside-villa", propertySlug: "demo-lakeside-resort", propertyName: "Demo Lakeside Resort", name: "Lakeside Horizon Villa", category: "Private Villa", areaSqm: 124, bedConfig: "1 King + Daybed", nightlyInr: 26000, image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=82", description: "Floor-to-ceiling glass slides open onto a private timber deck above the water, complete with an outdoor lounge and bespoke dining alcove.", amenities: ["Private plunge deck", "Unobstructed lake view", "In-villa breakfast", "Airport transfer"] }
+      ];
+
+      const DISHES = [
+        { name: "Charred Heirloom Squash & Saffron Broth", course: "SMALL PLATES", dietary: "VEGAN", priceInr: 950, description: "Toasted pumpkin seeds, green cardamom oil, and warm sourdough crisp." },
+        { name: "Smoked Burrata with Tamarind Glaze", course: "SMALL PLATES", dietary: "VEG", priceInr: 1180, description: "Roasted vine tomatoes, crispy curry leaf, and aged balsamic pearl." },
+        { name: "Malabar Black Pepper Seabass", course: "MAINS", dietary: "NON-VEG", priceInr: 2450, description: "Banana-leaf steamed fillet, kokum emulsion, and hand-pounded red rice." },
+        { name: "Slow-Braised Wild Mushroom Risotto", course: "MAINS", dietary: "VEG", priceInr: 1850, description: "Morel jus, aged Parmigiano cloud, and charred scallion." },
+        { name: "Charcoal-Roasted Lamb Rack", course: "TANDOOR", dietary: "NON-VEG", priceInr: 2850, description: "Stone-ground Kashmiri chili marinade, smoked mint chutney, and garlic naan." },
+        { name: "Cardamom Pistachio Mille-Feuille", course: "DESSERTS", dietary: "VEG", priceInr: 890, description: "Caramelized puff pastry, rose-water mascarpone, and roasted pistachio praline." }
+      ];
+
+      const EXPERIENCES = [
+        { title: "Thermal Stone & Ayurvedic Rituals", category: "Wellness Sanctuary", duration: "90 – 150 min", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=82", description: "Warm herbal poultices, quiet mineral soaking pools, and restorative breathwork tailored by resident therapists." },
+        { title: "Private Courtyard Chef’s Table", category: "Culinary Immersion", duration: "3 hours", image: "https://images.unsplash.com/photo-1616669944447-d65d41a222bd?auto=format&fit=crop&w=1200&q=82", description: "An unhurried evening beneath the colonnade with seasonal courses introduced directly by our executive culinary team." },
+        { title: "Dawn Reflection & Lakeside Sanctuary", category: "Slow Living", duration: "Half day", image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=82", description: "Guided sunrise meditation on the pier followed by single-estate tea and botanical courtyard walks." }
+      ];
+
+      const OFFERS = [
+        { title: "The Unhurried Escape — Stay 3, Pay 2", validity: "Sample seasonal offer", code: "DEMOSTAY3", summary: "Reserve two consecutive nights in any Heritage Suite or Villa and enjoy a third night with breakfast included." },
+        { title: "Twilight Tasting & Cellar Pairing", validity: "Weekdays · Demo offer", code: "DEMOTASTE", summary: "Complimentary welcome aperitif for guests booking the seven-course tasting table at Demo Signature Restaurant." }
+      ];
+
+      const REVIEWS = [
+        { guestName: "A. Mehta", city: "Mumbai", propertyName: "Demo Grand Hotel", quote: "Every detail felt quiet and intentional — from the warm welcome in the courtyard to the unhurried breakfast under the arches." },
+        { guestName: "R. Nair", city: "Bengaluru", propertyName: "Demo Lakeside Resort", quote: "Waking up to still water from the villa deck was unforgettable. Easily one of the calmest retreats we have experienced." },
+        { guestName: "S. Kapoor", city: "New Delhi", propertyName: "Demo Signature Restaurant", quote: "Thoughtful seasonal cooking, gentle lighting, and attentive service that knew exactly when to step back." }
+      ];
+
+      const fmtInr = (n) => "₹" + n.toLocaleString("en-IN");
+
+      // Header scroll
+      const header = document.getElementById("site-header");
+      const headerBtn = document.getElementById("header-reserve-btn");
+      window.addEventListener("scroll", () => {
+        const sc = window.scrollY > 48;
+        header.classList.toggle("is-scrolled", sc);
+        headerBtn.className = "lhp-btn lhp-desktop-only " + (sc ? "lhp-btn-primary" : "lhp-btn-outline-light");
+      }, { passive: true });
+
+      // Mobile nav
+      const mobileNav = document.getElementById("mobile-nav");
+      document.getElementById("mobile-open-btn").onclick = () => mobileNav.classList.remove("hidden");
+      document.getElementById("mobile-close-btn").onclick = () => mobileNav.classList.add("hidden");
+      document.querySelectorAll(".mobile-link").forEach((a) => (a.onclick = () => mobileNav.classList.add("hidden")));
+
+      // Render properties
+      function renderProperties(filter = "ALL") {
+        const list = filter === "ALL" ? PROPERTIES : PROPERTIES.filter((p) => p.type === filter);
+        document.getElementById("property-grid").innerHTML = list.map((p) => `
+          <article class="lhp-card">
+            <div class="lhp-card-media">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+              <span class="lhp-card-tag">${p.type} · Demo</span>
+            </div>
+            <div class="lhp-card-body">
+              <p class="lhp-card-meta">${p.city}, ${p.country}</p>
+              <h3 class="lhp-h3">${p.name}</h3>
+              <p class="lhp-card-desc">${p.description}</p>
+              <div class="lhp-card-footer">
+                <span style="font-size:0.82rem;color:var(--lhp-muted)">${p.startingLabel}</span>
+                <button class="lhp-link-underline" type="button" data-res-prop="${p.slug}" data-res-mode="${p.type === 'RESTAURANT' ? 'TABLE' : 'STAY'}">${p.type === 'RESTAURANT' ? 'Reserve Table' : 'Reserve'}</button>
+              </div>
+            </div>
+          </article>`).join("");
+        document.querySelectorAll("[data-res-prop]").forEach((btn) => {
+          btn.onclick = () => openReservation({ mode: btn.dataset.resMode, propertySlug: btn.dataset.resProp });
+        });
+      }
+      renderProperties();
+      document.querySelectorAll("[data-prop-filter]").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll("[data-prop-filter]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          renderProperties(btn.dataset.propFilter);
+        };
+      });
+
+      // Render suites
+      document.getElementById("suite-grid").innerHTML = SUITES.map((s) => `
+        <article class="lhp-card">
+          <div class="lhp-card-media">
+            <img src="${s.image}" alt="${s.name}" loading="lazy" />
+            <span class="lhp-card-tag">${s.areaSqm} sqm · ${s.bedConfig}</span>
+          </div>
+          <div class="lhp-card-body">
+            <p class="lhp-card-meta">${s.propertyName}</p>
+            <h3 class="lhp-h3">${s.name}</h3>
+            <p class="lhp-card-desc">${s.description}</p>
+            <div class="lhp-card-footer">
+              <div class="lhp-price">${fmtInr(s.nightlyInr)} <small>/ night (demo)</small></div>
+              <button class="lhp-btn lhp-btn-outline" style="padding:0.6rem 1.05rem" type="button" data-suite-id="${s.id}">Details</button>
+            </div>
+          </div>
+        </article>`).join("");
+
+      const suiteModal = document.getElementById("suite-modal");
+      const suiteBox = document.getElementById("suite-modal-box");
+      suiteModal.onclick = (e) => { if (e.target === suiteModal) suiteModal.classList.add("hidden"); };
+      document.querySelectorAll("[data-suite-id]").forEach((btn) => {
+        btn.onclick = () => {
+          const s = SUITES.find((x) => x.id === btn.dataset.suiteId);
+          suiteBox.innerHTML = `
+            <div style="aspect-ratio:16/9;overflow:hidden;background:#E8DFD1"><img src="${s.image}" alt="${s.name}" style="width:100%;height:100%;object-fit:cover" /></div>
+            <div class="lhp-modal-header">
+              <div><p class="lhp-card-meta">${s.propertyName} · ${s.category}</p><h3 class="lhp-h3">${s.name}</h3></div>
+              <button class="lhp-icon-close" type="button" id="close-suite-modal">×</button>
+            </div>
+            <div class="lhp-modal-body">
+              <p style="margin:0 0 1.25rem;color:var(--lhp-muted)">${s.description}</p>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.6rem;margin-bottom:1.5rem;font-size:0.88rem">
+                ${s.amenities.map((a) => `<div style="padding:0.55rem 0.75rem;border:1px solid var(--lhp-hairline);background:#fff">${a}</div>`).join("")}
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1rem;border-top:1px solid var(--lhp-hairline)">
+                <div class="lhp-price">${fmtInr(s.nightlyInr)} <small>/ night · indicative demo rate</small></div>
+                <button class="lhp-btn lhp-btn-primary" type="button" id="book-this-suite">Request Reservation</button>
+              </div>
+            </div>`;
+          suiteModal.classList.remove("hidden");
+          document.getElementById("close-suite-modal").onclick = () => suiteModal.classList.add("hidden");
+          document.getElementById("book-this-suite").onclick = () => {
+            suiteModal.classList.add("hidden");
+            openReservation({ mode: "STAY", propertySlug: s.propertySlug, notes: "Interested in: " + s.name });
+          };
+        };
+      });
+
+      // Menu
+      function renderMenu(course = "ALL") {
+        const list = course === "ALL" ? DISHES : DISHES.filter((d) => d.course === course);
+        document.getElementById("menu-list").innerHTML = list.map((d) => `
+          <div class="lhp-menu-item">
+            <div>
+              <p class="lhp-menu-title">${d.name} <span style="font-family:var(--lhp-font-sans);font-size:0.62rem;letter-spacing:0.14em;opacity:0.65;margin-left:0.35rem">${d.dietary}</span></p>
+              <p class="lhp-menu-note">${d.description}</p>
+            </div>
+            <span class="lhp-menu-price">${fmtInr(d.priceInr)}</span>
+          </div>`).join("");
+      }
+      renderMenu();
+      document.querySelectorAll("[data-course]").forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll("[data-course]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          renderMenu(btn.dataset.course);
+        };
+      });
+
+      // Experiences
+      document.getElementById("experience-grid").innerHTML = EXPERIENCES.map((e) => `
+        <article class="lhp-card">
+          <div class="lhp-card-media"><img src="${e.image}" alt="${e.title}" loading="lazy" /><span class="lhp-card-tag">${e.duration}</span></div>
+          <div class="lhp-card-body">
+            <p class="lhp-card-meta">${e.category}</p>
+            <h3 class="lhp-h3">${e.title}</h3>
+            <p class="lhp-card-desc">${e.description}</p>
+            <div class="lhp-card-footer">
+              <span style="font-size:0.78rem;color:var(--lhp-muted)">By private appointment</span>
+              <button class="lhp-link-underline" type="button" data-exp="${e.title}">Enquire</button>
+            </div>
+          </div>
+        </article>`).join("");
+      document.querySelectorAll("[data-exp]").forEach((btn) => {
+        btn.onclick = () => openReservation({ mode: "STAY", propertySlug: "demo-lakeside-resort", notes: "Experience enquiry: " + btn.dataset.exp });
+      });
+
+      // Offers & Reviews
+      document.getElementById("offer-grid").innerHTML = OFFERS.map((o) => `
+        <article class="lhp-offer-card">
+          <div><p class="lhp-card-meta">${o.validity}</p><h3 class="lhp-h3" style="margin-bottom:0.75rem">${o.title}</h3><p style="margin:0;color:var(--lhp-muted);font-size:0.94rem">${o.summary}</p></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1rem;border-top:1px solid var(--lhp-hairline)">
+            <button type="button" class="lhp-offer-code" data-copy="${o.code}">${o.code}</button>
+            <button type="button" class="lhp-btn lhp-btn-primary" data-use="${o.code}">Use Code</button>
+          </div>
+        </article>`).join("");
+      document.querySelectorAll("[data-copy]").forEach((b) => {
+        b.onclick = () => {
+          navigator.clipboard?.writeText(b.dataset.copy).catch(() => {});
+          b.textContent = "COPIED";
+          setTimeout(() => (b.textContent = b.dataset.copy), 1800);
+        };
+      });
+      document.querySelectorAll("[data-use]").forEach((b) => {
+        b.onclick = () => openReservation({
+          mode: b.dataset.use === "DEMOTASTE" ? "TABLE" : "STAY",
+          propertySlug: b.dataset.use === "DEMOTASTE" ? "demo-signature-restaurant" : "demo-grand-hotel",
+          promoCode: b.dataset.use
+        });
+      });
+
+      document.getElementById("review-grid").innerHTML = REVIEWS.map((r) => `
+        <blockquote class="lhp-review">
+          <div><p class="lhp-stars">★★★★★</p><p class="lhp-review-quote">“${r.quote}”</p></div>
+          <footer style="border-top:1px solid var(--lhp-hairline);padding-top:1rem">
+            <p style="margin:0;font-weight:500;font-size:0.88rem">${r.guestName} · ${r.city}</p>
+            <p style="margin:0.2rem 0 0;font-size:0.74rem;color:var(--lhp-muted);letter-spacing:0.1em;text-transform:uppercase">${r.propertyName}</p>
+          </footer>
+        </blockquote>`).join("");
+
+      // Booking bar
+      let barMode = "STAY";
+      const barProperty = document.getElementById("bar-property");
+      const barOut = document.getElementById("bar-checkout");
+      const barTime = document.getElementById("bar-time");
+      document.querySelectorAll("[data-bar-mode]").forEach((tab) => {
+        tab.onclick = () => {
+          barMode = tab.dataset.barMode;
+          document.querySelectorAll("[data-bar-mode]").forEach((t) => t.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          document.getElementById("bar-in-label").textContent = barMode === "STAY" ? "Check-in" : "Date";
+          document.getElementById("bar-out-label").textContent = barMode === "STAY" ? "Check-out" : "Seating Time";
+          barOut.classList.toggle("hidden", barMode === "TABLE");
+          barTime.classList.toggle("hidden", barMode === "STAY");
+          barProperty.innerHTML = (barMode === "STAY" ? PROPERTIES.filter((p) => p.type !== "RESTAURANT") : PROPERTIES)
+            .map((p) => `<option value="${p.slug}">${p.name} — ${p.city}</option>`).join("");
+          if (barMode === "TABLE") barProperty.value = "demo-signature-restaurant";
+        };
+      });
+      document.getElementById("booking-bar-form").onsubmit = (e) => {
+        e.preventDefault();
+        openReservation({
+          mode: barMode,
+          propertySlug: barProperty.value,
+          checkIn: document.getElementById("bar-checkin").value,
+          checkOut: barMode === "STAY" ? barOut.value : barTime.value,
+          guests: document.getElementById("bar-guests").value
+        });
+      };
+
+      // Reservation modal
+      const resModal = document.getElementById("res-modal");
+      const resBox = document.getElementById("res-modal-box");
+      resModal.onclick = (e) => { if (e.target === resModal) resModal.classList.add("hidden"); };
+
+      function openReservation(opts = {}) {
+        const mode = opts.mode || "STAY";
+        const slug = opts.propertySlug || (mode === "TABLE" ? "demo-signature-restaurant" : "demo-grand-hotel");
+        resBox.innerHTML = `
+          <div class="lhp-modal-header">
+            <div><p class="lhp-card-meta" style="margin-bottom:0.3rem">Reservation Request · Preview Mode</p><h3 class="lhp-h3">${mode === "STAY" ? "Reserve a Stay" : "Reserve a Table"}</h3></div>
+            <button id="close-res-modal" class="lhp-icon-close" type="button">×</button>
+          </div>
+          <div class="lhp-modal-body">
+            <form id="res-form" style="display:grid;gap:1rem">
+              <div class="lhp-field"><label>Property</label><select id="r-prop" class="lhp-select">${PROPERTIES.map((p) => `<option value="${p.slug}" ${p.slug === slug ? "selected" : ""}>${p.name} (${p.city})</option>`).join("")}</select></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem">
+                <div class="lhp-field"><label>${mode === "STAY" ? "Check-in" : "Date"}</label><input id="r-in" type="date" class="lhp-input" value="${opts.checkIn || "2026-12-24"}" required /></div>
+                <div class="lhp-field"><label>${mode === "STAY" ? "Check-out" : "Time"}</label><input id="r-out" class="lhp-input" value="${opts.checkOut || (mode === "TABLE" ? "20:00" : "2026-12-27")}" required /></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem">
+                <div class="lhp-field"><label>Guests</label><select id="r-guests" class="lhp-select">${["1 Guest","2 Guests","3 Guests","4 Guests","6 Guests"].map((g) => `<option ${g === (opts.guests || "2 Guests") ? "selected" : ""}>${g}</option>`).join("")}</select></div>
+                <div class="lhp-field"><label>Offer Code</label><input id="r-promo" class="lhp-input" value="${opts.promoCode || ""}" placeholder="DEMOSTAY3" /></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem">
+                <div class="lhp-field"><label>Full Name</label><input id="r-name" class="lhp-input" placeholder="Your name" required /></div>
+                <div class="lhp-field"><label>Email</label><input id="r-email" type="email" class="lhp-input" placeholder="you@example.com" required /></div>
+              </div>
+              <div class="lhp-field"><label>Special Requests</label><textarea id="r-notes" rows="2" class="lhp-textarea" placeholder="Dietary preferences, arrival time...">${opts.notes || ""}</textarea></div>
+              <p style="margin:0;font-size:0.78rem;color:var(--lhp-muted)">Demo preview only: no card is charged and no live booking is confirmed until the NestJS booking API and payment webhook are connected.</p>
+              <div style="display:flex;justify-content:flex-end;gap:0.75rem">
+                <button type="button" id="cancel-res-modal" class="lhp-btn lhp-btn-outline">Cancel</button>
+                <button type="submit" class="lhp-btn lhp-btn-primary">Draft Request</button>
+              </div>
+            </form>
+          </div>`;
+        resModal.classList.remove("hidden");
+        document.getElementById("close-res-modal").onclick = () => resModal.classList.add("hidden");
+        document.getElementById("cancel-res-modal").onclick = () => resModal.classList.add("hidden");
+        document.getElementById("res-form").onsubmit = (e) => {
+          e.preventDefault();
+          const ref = "PREVIEW-" + Math.floor(1000 + Math.random() * 9000);
+          const prop = PROPERTIES.find((p) => p.slug === document.getElementById("r-prop").value);
+          resBox.querySelector(".lhp-modal-body").innerHTML = `
+            <span class="lhp-demo-chip" style="margin-bottom:1rem">Not a confirmed booking · Demo UI only</span>
+            <h4 class="lhp-h3" style="margin-bottom:0.6rem">Request drafted (${ref})</h4>
+            <p style="color:var(--lhp-muted);margin:0 0 1.25rem">Thank you, ${document.getElementById("r-name").value}. Live availability checks, DB transactions, and verified payment webhooks connect in Prompts 5 &amp; 10. No payment was taken.</p>
+            <div style="background:#fff;border:1px solid var(--lhp-hairline);padding:1rem 1.2rem;font-size:0.88rem;display:grid;gap:0.4rem;margin-bottom:1.5rem">
+              <div><strong>Property:</strong> ${prop.name}</div>
+              <div><strong>Dates / Time:</strong> ${document.getElementById("r-in").value} → ${document.getElementById("r-out").value}</div>
+              <div><strong>Party:</strong> ${document.getElementById("r-guests").value}</div>
+            </div>
+            <button type="button" class="lhp-btn lhp-btn-primary" id="done-res-modal">Return to Website</button>`;
+          document.getElementById("done-res-modal").onclick = () => resModal.classList.add("hidden");
+        };
+      }
+
+      document.getElementById("header-reserve-btn").onclick = () => openReservation({ mode: "STAY" });
+      document.getElementById("hero-reserve-btn").onclick = () => openReservation({ mode: "STAY" });
+      document.getElementById("dining-book-btn").onclick = () => openReservation({ mode: "TABLE", propertySlug: "demo-signature-restaurant" });
+      document.getElementById("mobile-stay-btn").onclick = () => { mobileNav.classList.add("hidden"); openReservation({ mode: "STAY" }); };
+      document.getElementById("mobile-table-btn").onclick = () => { mobileNav.classList.add("hidden"); openReservation({ mode: "TABLE", propertySlug: "demo-signature-restaurant" }); };
+
+      // Newsletter
+      document.getElementById("newsletter-form").onsubmit = (e) => {
+        e.preventDefault();
+        const val = document.getElementById("newsletter-email").value.trim();
+        const msg = document.getElementById("newsletter-msg");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          msg.style.color = "#8C3232";
+          msg.textContent = "Please enter a valid email address.";
+          return;
+        }
+        msg.style.color = "var(--lhp-forest)";
+        msg.textContent = "Preview only — validated locally. Connect backend mailing API to store sign-ups.";
+        document.getElementById("newsletter-email").value = "";
+      };
+
+      // Concierge drawer
+      const drawer = document.getElementById("concierge-drawer");
+      document.getElementById("concierge-open-btn").onclick = () => drawer.classList.remove("hidden");
+      document.getElementById("concierge-close-btn").onclick = () => drawer.classList.add("hidden");
+      drawer.onclick = (e) => { if (e.target === drawer) drawer.classList.add("hidden"); };
+      document.getElementById("chat-form").onsubmit = (e) => {
+        e.preventDefault();
+        const input = document.getElementById("chat-input");
+        const q = input.value.trim();
+        if (!q) return;
+        const box = document.getElementById("chat-messages");
+        box.insertAdjacentHTML("beforeend", `<div class="lhp-msg lhp-msg-user">${q.replace(/</g, "&lt;")}</div>`);
+        const lower = q.toLowerCase();
+        let reply = "This is a local preview of the concierge drawer. Once Prompt 9 connects the FastAPI AI service, I can answer using real database records.";
+        if (lower.includes("room") || lower.includes("suite") || lower.includes("villa")) reply = "Our demo catalog lists Heritage Courtyard Suite (78 sqm), Garden Veranda Room (54 sqm), and Lakeside Horizon Villa (124 sqm). Live availability connects in Prompt 5.";
+        else if (lower.includes("food") || lower.includes("menu") || lower.includes("dinner")) reply = "Demo Signature Restaurant serves wood-fired regional cuisine including Malabar Black Pepper Seabass and Charred Heirloom Squash Broth.";
+        else if (lower.includes("spa")) reply = "Our Wellness Sanctuary previews 90–150 minute Thermal Stone & Ayurvedic Rituals with mineral soaking pools.";
+        else if (lower.includes("offer") || lower.includes("code")) reply = "Sample demo codes shown above: DEMOSTAY3 (Stay 3, Pay 2) and DEMOTASTE (welcome aperitif with the tasting menu).";
+        box.insertAdjacentHTML("beforeend", `<div class="lhp-msg lhp-msg-bot">${reply}</div>`);
+        box.scrollTop = box.scrollHeight;
+        input.value = "";
+      };
+    </script>
+  </body>
+</html>
